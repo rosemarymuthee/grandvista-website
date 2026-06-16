@@ -224,10 +224,46 @@ h1, h2, h3, h4 {
     align-items: center;
     justify-content: center;
     text-align: center;
-    background-image: url('hero_image.jpg');
+    background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop');
     background-size: cover;
     background-position: center;
     color: var(--color-white);
+}
+
+/* --- Menu Toggle (Hamburger) --- */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-white);
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 101;
+}
+
+.menu-toggle svg {
+    width: 24px;
+    height: 24px;
+}
+
+.menu-toggle .line-top,
+.menu-toggle .line-middle,
+.menu-toggle .line-bottom {
+    transition: all 0.3s ease;
+}
+
+.menu-toggle.active .line-top {
+    transform: translateY(6px) rotate(45deg);
+    transform-origin: 12px 6px;
+}
+
+.menu-toggle.active .line-middle {
+    opacity: 0;
+}
+
+.menu-toggle.active .line-bottom {
+    transform: translateY(-6px) rotate(-45deg);
+    transform-origin: 12px 18px;
 }
 
 .hero-overlay {
@@ -336,6 +372,7 @@ h1, h2, h3, h4 {
 
 .menu-tabs {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 2rem;
     margin-bottom: 4rem;
@@ -689,6 +726,7 @@ h1, h2, h3, h4 {
 
 .rooms-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 2rem;
     margin-bottom: 3rem;
     border-bottom: 1px solid rgba(0,0,0,0.1);
@@ -1471,8 +1509,41 @@ h1, h2, h3, h4 {
     flex: 2;
 }
 
+/* --- Gallery Page Grid --- */
+.gallery-page .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 1.5rem;
+}
+
+.gallery-page .gallery-item {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    aspect-ratio: 3/2;
+}
+
+.gallery-page .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 /* --- Responsive Design --- */
 @media (max-width: 992px) {
+    .room-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .room-img {
+        height: 350px;
+    }
+
+    .gallery-page .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .menu-grid-4 {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1565,8 +1636,37 @@ h1, h2, h3, h4 {
         width: 100%;
     }
 
+    .menu-toggle {
+        display: block;
+    }
+    
     .header-container .main-nav {
-        display: none; /* simple mobile fallback, usually we'd add a hamburger menu */
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background-color: rgba(11, 48, 91, 0.98);
+        backdrop-filter: blur(10px);
+        padding: 7rem 3rem;
+        gap: 2rem;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.25);
+    }
+    
+    .header-container .main-nav.active {
+        right: 0;
+    }
+
+    .header-container .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.75rem;
+    }
+
+    .gallery-page .gallery-grid {
+        grid-template-columns: 1fr;
     }
     
     .hero-title {
